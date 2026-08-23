@@ -6,9 +6,12 @@ const config: CapacitorConfig = {
   webDir: 'dist',
   plugins: {
     CapacitorHttp: {
-      enabled: true
-    }
-  }
+      enabled: true,
+    },
+    CapacitorUpdater: {
+      autoUpdate: 'off',
+    },
+  },
 };
 
 export default config;

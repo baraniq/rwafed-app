@@ -26,6 +26,7 @@ import { getCoordinates } from "./lib/prayerTimes";
 import { getAzanSettings, scheduleAzanAlarms } from "./lib/azan";
 import { App as CapApp } from "@capacitor/app";
 import { checkForUpdate, UpdateInfo } from "./lib/updateChecker";
+import { initLiveUpdate } from "./lib/liveUpdate";
 import { getSelectedFont, getFontById } from "./lib/fonts";
 import { getSettings } from "./lib/appSettings";
 import {
@@ -80,6 +81,7 @@ export default function App() {
 
   useEffect(() => {
     initLocalNotifications();
+    initLiveUpdate();
     let unsub: (() => void) | undefined;
     subscribeNotifications((list) => {
       setNotifications(list);
