@@ -1,12 +1,3 @@
-import { db } from "./firebase";
-import {
-  ref,
-  onValue,
-  off,
-  get,
-  DataSnapshot,
-} from "firebase/database";
-
 export interface DailyCalendarEntry {
   date: string;
   weekday: string;
@@ -34,6 +25,8 @@ export interface DailyCalendarEntry {
   nails: string;
 }
 
+import { fetchTodayFromTelegram } from "./telegramCalendar";
+
 export function todayKey(d: Date = new Date()): string {
   const y = d.getFullYear();
   const m = String(d.getMonth() + 1).padStart(2, "0");
@@ -41,7 +34,6 @@ export function todayKey(d: Date = new Date()): string {
   return `${y}-${m}-${day}`;
 }
 
-/** Get today's Hijri date from the phone itself (sunset-based: -1 day) */
 export function getPhoneHijri(d: Date = new Date()): string {
   try {
     const shifted = new Date(d);
@@ -56,48 +48,37 @@ export function getPhoneHijri(d: Date = new Date()): string {
   }
 }
 
-function mapEntry(key: string, raw: any): DailyCalendarEntry | null {
-  if (!raw || typeof raw !== "object") return null;
-  return { date: key, ...raw } as DailyCalendarEntry;
-}
+let currentCallback: ((entry: DailyCalendarEntry | null) => void) | null = null;
+let pollTimer: ReturnType<typeof setInterval> | null = null;
 
-/**
- * Subscribe to today's calendar entry in real time.
- * Uses Firebase onValue which fires immediately with current data
- * AND again whenever the entry is added or updated.
- * If the entry is published while the app is open, it appears automatically.
- * Returns an unsubscribe function.
- */
 export function subscribeTodayCalendar(
   callback: (entry: DailyCalendarEntry | null) => void
 ): () => void {
-  const todayRef = ref(db, `dailyCalendar/${todayKey()}`);
-  const handler = (snapshot: DataSnapshot) => {
-    const raw = snapshot.val();
-    callback(raw && typeof raw === "object" ? mapEntry(todayKey(), raw) : null);
+  currentCallback = callback;
+  const key = todayKey();
+
+  fetchTodayFromTelegram(key).then((entry) => {
+    if (currentCallback === callback) {
+      callback(entry);
+    }
+  });
+
+  if (pollTimer) clearInterval(pollTimer);
+  pollTimer = setInterval(() => {
+    const k = todayKey();
+    fetchTodayFromTelegram(k).then((entry) => {
+      if (currentCallback === callback && entry) {
+        callback(entry);
+      }
+    });
+  }, 5 * 60 * 1000);
+
+  return () => {
+    if (currentCallback === callback) currentCallback = null;
+    if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
   };
-  onValue(todayRef, handler);
-  return () => off(todayRef, "value", handler);
 }
 
-/** One-time fetch of today's calendar entry (null if not published yet). */
 export async function fetchTodayCalendar(): Promise<DailyCalendarEntry | null> {
-  const snap = await get(ref(db, `dailyCalendar/${todayKey()}`));
-  const raw = snap.val();
-  return raw && typeof raw === "object" ? mapEntry(todayKey(), raw) : null;
-}
-
-/** Fetch the most recent published entry (fallback if today's not available yet). */
-export async function fetchLatestCalendar(): Promise<DailyCalendarEntry | null> {
-  try {
-    const snap = await get(ref(db, "dailyCalendar"));
-    const all = snap.val();
-    if (!all || typeof all !== "object") return null;
-    const keys = Object.keys(all).sort().reverse();
-    if (keys.length === 0) return null;
-    const latest = keys[0];
-    return mapEntry(latest, all[latest]);
-  } catch {
-    return null;
-  }
+  return fetchTodayFromTelegram(todayKey());
 }
