@@ -26,17 +26,9 @@ function toWesternDigits(s: string): string {
 }
 
 function parseGregorianDate(text: string): string | null {
-  const m = text.match(/[◀➤]\s*(\d+)\s*\/\s*([^\s\/]+)\s*\/\s*(\d{4})\s*م/);
-  if (!m) {
-    const m2 = text.match(/(\d+)\s*\/\s*([^\s\/]+)\s*\/\s*(\d{4})\s*م/);
-    if (!m2) return null;
-    const day = toWesternDigits(m2[1]).padStart(2, "0");
-    const monthKey = m2[2].replace(/[""]/g, "").trim();
-    const month = ARABIC_MONTHS[monthKey];
-    const year = toWesternDigits(m2[3]);
-    if (!month) return null;
-    return `${year}-${month}-${day}`;
-  }
+  // Match: ٢٣ / آب / ٢٠٢٦ م (Arabic-Indic digits or ASCII digits)
+  const m = text.match(/([\d٠-٩]+)\s*\/\s*([^\s\/]+)\s*\/\s*([\d٠-٩]{4})\s*م/);
+  if (!m) return null;
   const day = toWesternDigits(m[1]).padStart(2, "0");
   const monthKey = m[2].replace(/[""]/g, "").trim();
   const month = ARABIC_MONTHS[monthKey];
@@ -55,8 +47,8 @@ function extractWeekday(text: string): string {
 }
 
 function extractHijri(text: string): string {
-  const m = text.match(/[◀➤]\s*([\d٠-٩]+\s*\/\s*[^\s\/]+\s*\/\s*[\d٠-٩]+)\s*هـ/);
-  return m ? m[1].trim() : "";
+  const m = text.match(/([\d٠-٩]+)\s*\/\s*([^\s\/]+)\s*\/\s*([\d٠-٩]+)\s*هـ/);
+  return m ? `${m[1]} / ${m[2]} / ${m[3]}` : "";
 }
 
 function extractSection(text: string, marker: string, nextMarkers: string[]): string {
@@ -152,7 +144,7 @@ function parsePostText(fullText: string, key: string): DailyCalendarEntry | null
   return {
     date: key,
     weekday,
-    gregorian: fullText.match(/[◀➤]\s*[\d٠-٩]+\s*\/\s*[^\s\/]+\s*\/\s*\d{4}\s*م/)?.[0]?.replace(/[◀➤]/g, "").trim() || gregorian,
+    gregorian: fullText.match(/[\d٠-٩]+\s*\/\s*[^\s\/]+\s*\/\s*\d{4}\s*م/)?.[0]?.trim() || gregorian,
     hijri: hijri + " هـ",
     events: cleanBlock(find("🗓 وقائع اليوم")),
     warning: warningBlock ? cleanBlock(warningBlock) : undefined,
