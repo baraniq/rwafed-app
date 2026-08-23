@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import {
   CalendarDays,
   Sparkles,
@@ -24,6 +24,7 @@ import {
   subscribeTodayCalendar,
   todayKey,
   getPhoneHijri,
+  fetchTodayCalendar,
   DailyCalendarEntry,
 } from "../lib/dailyCalendar";
 
@@ -40,16 +41,31 @@ export const DailyCalendarView: React.FC = () => {
   const [today, setToday] = useState<DailyCalendarEntry | null>(null);
   const [loading, setLoading] = useState(true);
   const [numeral, setNumeral] = useState<NumeralSystem>("western");
+  const todayRef = useRef(todayKey());
 
   useEffect(() => {
     setNumeral(getNumeralSystem());
     setLoading(true);
+
     const unsub = subscribeTodayCalendar((entry) => {
       setToday(entry);
       setLoading(false);
     });
-    return () => unsub();
-  }, [todayKey()]);
+
+    const onVisible = () => {
+      if (!document.hidden) {
+        fetchTodayCalendar().then((entry) => {
+          if (entry) setToday(entry);
+        });
+      }
+    };
+    document.addEventListener("visibilitychange", onVisible);
+
+    return () => {
+      unsub();
+      document.removeEventListener("visibilitychange", onVisible);
+    };
+  }, [todayRef.current]);
 
   const section = (icon: React.ReactNode, title: string, text: string, verdict?: boolean) => {
     if (!text) return null;

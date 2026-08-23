@@ -63,10 +63,10 @@ function mapEntry(key: string, raw: any): DailyCalendarEntry | null {
 
 /**
  * Subscribe to today's calendar entry in real time.
- * Matches by Gregorian date key (YYYY-MM-DD) which is the key
- * the channel publisher uses for each day's post.
- * Returns an unsubscribe function. When today's entry is not published
- * yet, the callback receives `null`.
+ * Uses Firebase onValue which fires immediately with current data
+ * AND again whenever the entry is added or updated.
+ * If the entry is published while the app is open, it appears automatically.
+ * Returns an unsubscribe function.
  */
 export function subscribeTodayCalendar(
   callback: (entry: DailyCalendarEntry | null) => void
@@ -85,4 +85,19 @@ export async function fetchTodayCalendar(): Promise<DailyCalendarEntry | null> {
   const snap = await get(ref(db, `dailyCalendar/${todayKey()}`));
   const raw = snap.val();
   return raw && typeof raw === "object" ? mapEntry(todayKey(), raw) : null;
+}
+
+/** Fetch the most recent published entry (fallback if today's not available yet). */
+export async function fetchLatestCalendar(): Promise<DailyCalendarEntry | null> {
+  try {
+    const snap = await get(ref(db, "dailyCalendar"));
+    const all = snap.val();
+    if (!all || typeof all !== "object") return null;
+    const keys = Object.keys(all).sort().reverse();
+    if (keys.length === 0) return null;
+    const latest = keys[0];
+    return mapEntry(latest, all[latest]);
+  } catch {
+    return null;
+  }
 }
