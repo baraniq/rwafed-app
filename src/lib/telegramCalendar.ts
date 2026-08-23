@@ -144,7 +144,7 @@ function parsePostText(fullText: string, key: string): DailyCalendarEntry | null
   return {
     date: key,
     weekday,
-    gregorian: fullText.match(/[\d٠-٩]+\s*\/\s*[^\s\/]+\s*\/\s*\d{4}\s*م/)?.[0]?.trim() || gregorian,
+    gregorian: fullText.match(/[\d٠-٩]+\s*\/\s*[^\s\/]+\s*\/\s*[\d٠-٩]{4}\s*م/)?.[0]?.trim() || gregorian,
     hijri: hijri + " هـ",
     events: cleanBlock(find("🗓 وقائع اليوم")),
     warning: warningBlock ? cleanBlock(warningBlock) : undefined,
