@@ -1,0 +1,502 @@
+/* screens: 1,2,3,4,5,6,7,8,9,10,11,13,14,15,16,17,18,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,66,67,68,70,71,72,73,74,75,76,78 */
+.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+
+/* screens: 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78 */
+/* Tarateel Unified 3-Mode Theme System: الورقي (paper) | الأبيض (white) | الأسود (black) */
+:root {
+  --t-font-body: "NT Panorama Naskh", "Noto Naskh Arabic", sans-serif;
+  --t-font-quran: "Amiri Quran", sans-serif;
+  --t-font-surah: "NT Panorama Naskh", "Noto Naskh Arabic", sans-serif;
+  --t-font-mono: "NT Panorama Naskh", "Noto Naskh Arabic", sans-serif;
+}
+
+html, body {
+  font-family: var(--t-font-body);
+}
+
+/* ==================== 1. الورقي (Paper / Warm Ivory) ==================== */
+html[data-tarateel-mode="paper"] body,
+html[data-tarateel-mode="paper"] .bg-light-surface,
+html[data-tarateel-mode="paper"] .bg-dark-surface,
+html[data-tarateel-mode="paper"] .bg-light-background,
+html[data-tarateel-mode="paper"] .bg-dark-background {
+  background-color: #F6F0E4 !important;
+  color: #1D1C14 !important;
+}
+html[data-tarateel-mode="paper"] .bg-light-surface\/75,
+html[data-tarateel-mode="paper"] .bg-dark-surface\/75 {
+  background-color: rgba(246, 240, 228, 0.78) !important;
+}
+html[data-tarateel-mode="paper"] .bg-light-surface-container-lowest,
+html[data-tarateel-mode="paper"] .bg-dark-surface-container-lowest {
+  background-color: #FBF7EE !important;
+}
+html[data-tarateel-mode="paper"] .bg-light-surface-container-lowest\/75,
+html[data-tarateel-mode="paper"] .bg-light-surface-container-lowest\/80,
+html[data-tarateel-mode="paper"] .bg-light-surface-container-lowest\/85,
+html[data-tarateel-mode="paper"] .bg-light-surface-container-lowest\/90,
+html[data-tarateel-mode="paper"] .bg-light-surface-container-lowest\/95,
+html[data-tarateel-mode="paper"] .bg-dark-surface-container-lowest\/85,
+html[data-tarateel-mode="paper"] .bg-dark-surface-container-lowest\/90,
+html[data-tarateel-mode="paper"] .bg-dark-surface-container-lowest\/95 {
+  background-color: rgba(251, 247, 238, 0.88) !important;
+}
+html[data-tarateel-mode="paper"] .bg-light-surface-container-low,
+html[data-tarateel-mode="paper"] .bg-dark-surface-container-low {
+  background-color: #F0E9DA !important;
+}
+html[data-tarateel-mode="paper"] .bg-light-surface-container-low\/75,
+html[data-tarateel-mode="paper"] .bg-dark-surface-container-low\/75,
+html[data-tarateel-mode="paper"] .bg-dark-surface-container-low\/80,
+html[data-tarateel-mode="paper"] .bg-dark-surface-container-low\/85,
+html[data-tarateel-mode="paper"] .bg-dark-surface-container-low\/95 {
+  background-color: rgba(240, 233, 218, 0.80) !important;
+}
+html[data-tarateel-mode="paper"] .bg-light-surface-container,
+html[data-tarateel-mode="paper"] .bg-dark-surface-container {
+  background-color: #E8E2D6 !important;
+}
+html[data-tarateel-mode="paper"] .bg-light-surface-container\/75,
+html[data-tarateel-mode="paper"] .bg-dark-surface-container\/75 {
+  background-color: rgba(232, 226, 214, 0.78) !important;
+}
+html[data-tarateel-mode="paper"] .bg-light-surface-container-high,
+html[data-tarateel-mode="paper"] .bg-dark-surface-container-high {
+  background-color: #E2DACB !important;
+}
+html[data-tarateel-mode="paper"] .bg-light-surface-container-highest,
+html[data-tarateel-mode="paper"] .bg-dark-surface-container-highest {
+  background-color: #DDD3C1 !important;
+}
+html[data-tarateel-mode="paper"] .bg-light-surface-variant,
+html[data-tarateel-mode="paper"] .bg-dark-surface-variant {
+  background-color: #EFE8D8 !important;
+}
+html[data-tarateel-mode="paper"] .bg-light-primary,
+html[data-tarateel-mode="paper"] .bg-dark-primary {
+  background-color: #705A46 !important;
+}
+html[data-tarateel-mode="paper"] .bg-light-primary-container,
+html[data-tarateel-mode="paper"] .bg-dark-primary-container {
+  background-color: #8B735D !important;
+}
+html[data-tarateel-mode="paper"] .text-light-on-surface,
+html[data-tarateel-mode="paper"] .text-dark-on-surface,
+html[data-tarateel-mode="paper"] .text-light-on-background,
+html[data-tarateel-mode="paper"] .text-dark-on-background {
+  color: #1D1C14 !important;
+}
+html[data-tarateel-mode="paper"] .text-light-on-surface-variant,
+html[data-tarateel-mode="paper"] .text-dark-on-surface-variant {
+  color: #574330 !important;
+}
+html[data-tarateel-mode="paper"] .text-light-primary,
+html[data-tarateel-mode="paper"] .text-dark-primary {
+  color: #705A46 !important;
+}
+html[data-tarateel-mode="paper"] .text-light-on-primary,
+html[data-tarateel-mode="paper"] .text-dark-on-primary {
+  color: #FBF7EE !important;
+}
+html[data-tarateel-mode="paper"] .text-light-secondary,
+html[data-tarateel-mode="paper"] .text-dark-secondary {
+  color: #7B5800 !important;
+}
+html[data-tarateel-mode="paper"] .text-light-error,
+html[data-tarateel-mode="paper"] .text-dark-error {
+  color: #BA1A1A !important;
+}
+html[data-tarateel-mode="paper"] .border-light-outline-variant,
+html[data-tarateel-mode="paper"] .border-dark-outline-variant,
+html[data-tarateel-mode="paper"] .border-light-outline-variant\/60,
+html[data-tarateel-mode="paper"] .border-dark-outline-variant\/60 {
+  border-color: rgba(181, 159, 138, 0.75) !important;
+}
+html[data-tarateel-mode="paper"] .divide-light-outline-variant > :not([hidden]) ~ :not([hidden]),
+html[data-tarateel-mode="paper"] .divide-dark-outline-variant > :not([hidden]) ~ :not([hidden]) {
+  border-color: rgba(181, 159, 138, 0.75) !important;
+}
+html[data-tarateel-mode="paper"] .border-light-primary,
+html[data-tarateel-mode="paper"] .border-dark-primary {
+  border-color: #705A46 !important;
+}
+html[data-tarateel-mode="paper"] .fill-dark-surface-container-low,
+html[data-tarateel-mode="paper"] .fill-light-surface {
+  fill: #F6F0E4 !important;
+}
+html[data-tarateel-mode="paper"] .min-h-screen {
+  background-image: linear-gradient(to bottom, rgba(239, 232, 216, 0.55), #F6F0E4, rgba(253, 195, 77, 0.14)) !important;
+}
+
+/* ==================== 2. الأبيض (Pure White) ==================== */
+html[data-tarateel-mode="white"] body,
+html[data-tarateel-mode="white"] .bg-light-surface,
+html[data-tarateel-mode="white"] .bg-dark-surface,
+html[data-tarateel-mode="white"] .bg-light-background,
+html[data-tarateel-mode="white"] .bg-dark-background {
+  background-color: #FBF7EE !important;
+  color: #0F172A !important;
+}
+html[data-tarateel-mode="white"] .bg-light-surface\/75,
+html[data-tarateel-mode="white"] .bg-dark-surface\/75 {
+  background-color: rgba(251, 247, 238, 0.85) !important;
+}
+html[data-tarateel-mode="white"] .bg-light-surface-container-lowest,
+html[data-tarateel-mode="white"] .bg-dark-surface-container-lowest {
+  background-color: #FBF7EE !important;
+}
+html[data-tarateel-mode="white"] .bg-light-surface-container-lowest\/75,
+html[data-tarateel-mode="white"] .bg-light-surface-container-lowest\/80,
+html[data-tarateel-mode="white"] .bg-light-surface-container-lowest\/85,
+html[data-tarateel-mode="white"] .bg-light-surface-container-lowest\/90,
+html[data-tarateel-mode="white"] .bg-light-surface-container-lowest\/95,
+html[data-tarateel-mode="white"] .bg-dark-surface-container-lowest\/85,
+html[data-tarateel-mode="white"] .bg-dark-surface-container-lowest\/90,
+html[data-tarateel-mode="white"] .bg-dark-surface-container-lowest\/95 {
+  background-color: rgba(251, 247, 238, 0.92) !important;
+}
+html[data-tarateel-mode="white"] .bg-light-surface-container-low,
+html[data-tarateel-mode="white"] .bg-dark-surface-container-low {
+  background-color: #F8FAFC !important;
+}
+html[data-tarateel-mode="white"] .bg-light-surface-container-low\/75,
+html[data-tarateel-mode="white"] .bg-dark-surface-container-low\/75,
+html[data-tarateel-mode="white"] .bg-dark-surface-container-low\/80,
+html[data-tarateel-mode="white"] .bg-dark-surface-container-low\/85,
+html[data-tarateel-mode="white"] .bg-dark-surface-container-low\/95 {
+  background-color: rgba(248, 250, 252, 0.86) !important;
+}
+html[data-tarateel-mode="white"] .bg-light-surface-container,
+html[data-tarateel-mode="white"] .bg-dark-surface-container {
+  background-color: #F1F5F9 !important;
+}
+html[data-tarateel-mode="white"] .bg-light-surface-container\/75,
+html[data-tarateel-mode="white"] .bg-dark-surface-container\/75 {
+  background-color: rgba(241, 245, 249, 0.84) !important;
+}
+html[data-tarateel-mode="white"] .bg-light-surface-container-high,
+html[data-tarateel-mode="white"] .bg-dark-surface-container-high {
+  background-color: #E2E8F0 !important;
+}
+html[data-tarateel-mode="white"] .bg-light-surface-container-highest,
+html[data-tarateel-mode="white"] .bg-dark-surface-container-highest {
+  background-color: #CBD5E1 !important;
+}
+html[data-tarateel-mode="white"] .bg-light-surface-variant,
+html[data-tarateel-mode="white"] .bg-dark-surface-variant {
+  background-color: #E6F2EE !important;
+}
+html[data-tarateel-mode="white"] .bg-light-primary,
+html[data-tarateel-mode="white"] .bg-dark-primary {
+  background-color: #705A46 !important;
+}
+html[data-tarateel-mode="white"] .bg-light-primary-container,
+html[data-tarateel-mode="white"] .bg-dark-primary-container {
+  background-color: #8B735D !important;
+}
+html[data-tarateel-mode="white"] .text-light-on-surface,
+html[data-tarateel-mode="white"] .text-dark-on-surface,
+html[data-tarateel-mode="white"] .text-light-on-background,
+html[data-tarateel-mode="white"] .text-dark-on-background {
+  color: #0F172A !important;
+}
+html[data-tarateel-mode="white"] .text-light-on-surface-variant,
+html[data-tarateel-mode="white"] .text-dark-on-surface-variant {
+  color: #475569 !important;
+}
+html[data-tarateel-mode="white"] .text-light-primary,
+html[data-tarateel-mode="white"] .text-dark-primary {
+  color: #705A46 !important;
+}
+html[data-tarateel-mode="white"] .text-light-on-primary,
+html[data-tarateel-mode="white"] .text-dark-on-primary {
+  color: #FBF7EE !important;
+}
+html[data-tarateel-mode="white"] .text-light-secondary,
+html[data-tarateel-mode="white"] .text-dark-secondary {
+  color: #7B5800 !important;
+}
+html[data-tarateel-mode="white"] .text-light-error,
+html[data-tarateel-mode="white"] .text-dark-error {
+  color: #BA1A1A !important;
+}
+html[data-tarateel-mode="white"] .border-light-outline-variant,
+html[data-tarateel-mode="white"] .border-dark-outline-variant,
+html[data-tarateel-mode="white"] .border-light-outline-variant\/60,
+html[data-tarateel-mode="white"] .border-dark-outline-variant\/60 {
+  border-color: rgba(203, 213, 225, 0.85) !important;
+}
+html[data-tarateel-mode="white"] .divide-light-outline-variant > :not([hidden]) ~ :not([hidden]),
+html[data-tarateel-mode="white"] .divide-dark-outline-variant > :not([hidden]) ~ :not([hidden]) {
+  border-color: rgba(203, 213, 225, 0.85) !important;
+}
+html[data-tarateel-mode="white"] .border-light-primary,
+html[data-tarateel-mode="white"] .border-dark-primary {
+  border-color: #705A46 !important;
+}
+html[data-tarateel-mode="white"] .fill-dark-surface-container-low,
+html[data-tarateel-mode="white"] .fill-light-surface {
+  fill: #FBF7EE !important;
+}
+html[data-tarateel-mode="white"] .min-h-screen {
+  background-image: linear-gradient(to bottom, #F8FAFC, #FBF7EE, #F1F5F9) !important;
+}
+
+/* ==================== 3. الأسود (OLED / Deep Black) ==================== */
+html[data-tarateel-mode="black"] body,
+html[data-tarateel-mode="black"] .bg-light-surface,
+html[data-tarateel-mode="black"] .bg-dark-surface,
+html[data-tarateel-mode="black"] .bg-light-background,
+html[data-tarateel-mode="black"] .bg-dark-background {
+  background-color: #0F0E0D !important;
+  color: #F2EFE9 !important;
+}
+html[data-tarateel-mode="black"] .bg-light-surface\/75,
+html[data-tarateel-mode="black"] .bg-dark-surface\/75 {
+  background-color: rgba(15, 14, 13, 0.82) !important;
+}
+html[data-tarateel-mode="black"] .bg-light-surface-container-lowest,
+html[data-tarateel-mode="black"] .bg-dark-surface-container-lowest {
+  background-color: #171614 !important;
+}
+html[data-tarateel-mode="black"] .bg-light-surface-container-lowest\/75,
+html[data-tarateel-mode="black"] .bg-light-surface-container-lowest\/80,
+html[data-tarateel-mode="black"] .bg-light-surface-container-lowest\/85,
+html[data-tarateel-mode="black"] .bg-light-surface-container-lowest\/90,
+html[data-tarateel-mode="black"] .bg-light-surface-container-lowest\/95,
+html[data-tarateel-mode="black"] .bg-dark-surface-container-lowest\/85,
+html[data-tarateel-mode="black"] .bg-dark-surface-container-lowest\/90,
+html[data-tarateel-mode="black"] .bg-dark-surface-container-lowest\/95 {
+  background-color: rgba(23, 22, 20, 0.88) !important;
+}
+html[data-tarateel-mode="black"] .bg-light-surface-container-low,
+html[data-tarateel-mode="black"] .bg-dark-surface-container-low {
+  background-color: #1E1D1B !important;
+}
+html[data-tarateel-mode="black"] .bg-light-surface-container-low\/75,
+html[data-tarateel-mode="black"] .bg-dark-surface-container-low\/75,
+html[data-tarateel-mode="black"] .bg-dark-surface-container-low\/80,
+html[data-tarateel-mode="black"] .bg-dark-surface-container-low\/85,
+html[data-tarateel-mode="black"] .bg-dark-surface-container-low\/95 {
+  background-color: rgba(30, 29, 27, 0.80) !important;
+}
+html[data-tarateel-mode="black"] .bg-light-surface-container,
+html[data-tarateel-mode="black"] .bg-dark-surface-container {
+  background-color: #242321 !important;
+}
+html[data-tarateel-mode="black"] .bg-light-surface-container\/75,
+html[data-tarateel-mode="black"] .bg-dark-surface-container\/75 {
+  background-color: rgba(36, 35, 33, 0.78) !important;
+}
+html[data-tarateel-mode="black"] .bg-light-surface-container-high,
+html[data-tarateel-mode="black"] .bg-dark-surface-container-high {
+  background-color: #2E2C29 !important;
+}
+html[data-tarateel-mode="black"] .bg-light-surface-container-highest,
+html[data-tarateel-mode="black"] .bg-dark-surface-container-highest {
+  background-color: #3A3834 !important;
+}
+html[data-tarateel-mode="black"] .bg-light-surface-variant,
+html[data-tarateel-mode="black"] .bg-dark-surface-variant {
+  background-color: #2A2724 !important;
+}
+html[data-tarateel-mode="black"] .bg-light-primary,
+html[data-tarateel-mode="black"] .bg-dark-primary {
+  background-color: #C2A68E !important;
+}
+html[data-tarateel-mode="black"] .bg-light-primary-container,
+html[data-tarateel-mode="black"] .bg-dark-primary-container {
+  background-color: #4E3B2B !important;
+}
+html[data-tarateel-mode="black"] .text-light-on-surface,
+html[data-tarateel-mode="black"] .text-dark-on-surface,
+html[data-tarateel-mode="black"] .text-light-on-background,
+html[data-tarateel-mode="black"] .text-dark-on-background {
+  color: #F2EFE9 !important;
+}
+html[data-tarateel-mode="black"] .text-light-on-surface-variant,
+html[data-tarateel-mode="black"] .text-dark-on-surface-variant {
+  color: #C2A68E !important;
+}
+html[data-tarateel-mode="black"] .text-light-primary,
+html[data-tarateel-mode="black"] .text-dark-primary {
+  color: #C2A68E !important;
+}
+html[data-tarateel-mode="black"] .text-light-on-primary,
+html[data-tarateel-mode="black"] .text-dark-on-primary {
+  color: #281808 !important;
+}
+html[data-tarateel-mode="black"] .text-light-secondary,
+html[data-tarateel-mode="black"] .text-dark-secondary {
+  color: #F7BD48 !important;
+}
+html[data-tarateel-mode="black"] .text-light-error,
+html[data-tarateel-mode="black"] .text-dark-error {
+  color: #FFB4AB !important;
+}
+html[data-tarateel-mode="black"] .border-light-outline-variant,
+html[data-tarateel-mode="black"] .border-dark-outline-variant,
+html[data-tarateel-mode="black"] .border-light-outline-variant\/60,
+html[data-tarateel-mode="black"] .border-dark-outline-variant\/60 {
+  border-color: rgba(97, 94, 85, 0.78) !important;
+}
+html[data-tarateel-mode="black"] .divide-light-outline-variant > :not([hidden]) ~ :not([hidden]),
+html[data-tarateel-mode="black"] .divide-dark-outline-variant > :not([hidden]) ~ :not([hidden]) {
+  border-color: rgba(97, 94, 85, 0.78) !important;
+}
+html[data-tarateel-mode="black"] .border-light-primary,
+html[data-tarateel-mode="black"] .border-dark-primary {
+  border-color: #C2A68E !important;
+}
+html[data-tarateel-mode="black"] .fill-dark-surface-container-low,
+html[data-tarateel-mode="black"] .fill-light-surface {
+  fill: #1E1D1B !important;
+}
+html[data-tarateel-mode="black"] .min-h-screen {
+  background-image: linear-gradient(to bottom, #0F0E0D, #161412, rgba(78, 59, 43, 0.22)) !important;
+}
+html[data-tarateel-mode="black"] #mushaf-page-text,
+html[data-tarateel-mode="black"] #mushaf-page-text .ayah-item,
+html[data-tarateel-mode="black"] #mushaf-page-text .font-quran,
+html[data-tarateel-mode="black"] #mushaf-page-text span[aria-label^="الآية"],
+html[data-tarateel-mode="black"] #mushaf-page-text span[aria-label^="الآية"] span,
+html[data-tarateel-mode="black"] #mushaf-page-text [style*="color: #111111"] {
+  color: #F2EFE9 !important;
+}
+html[data-tarateel-mode="black"] #mushaf-page-text img[src*="data:image/svg+xml"] {
+  filter: brightness(1.85) contrast(1.08);
+}
+html[data-tarateel-mode="black"] #mushaf-page-text .tj[data-tajweed="idgham"] { color: #94A3B8 !important; }
+html[data-tarateel-mode="black"] #mushaf-page-text .tj[data-tajweed="qalqala"] { color: #38BDF8 !important; }
+html[data-tarateel-mode="black"] #mushaf-page-text .tj[data-tajweed="tafkhim"] { color: #60A5FA !important; }
+html[data-tarateel-mode="black"] #mushaf-page-text .tj[data-tajweed="tabii"] { color: #FACC15 !important; }
+html[data-tarateel-mode="black"] #mushaf-page-text .tj[data-tajweed="jaiz"] { color: #FB923C !important; }
+html[data-tarateel-mode="black"] #mushaf-page-text .tj[data-tajweed="wajib"],
+html[data-tarateel-mode="black"] #mushaf-page-text .tj[data-tajweed="lazim"] { color: #F87171 !important; }
+
+html[data-tarateel-mode="black"] section[aria-label="مواقيت الصلاة"] .bg-light-primary\/90,
+html[data-tarateel-mode="black"] section[aria-label="مواقيت الصلاة"] .bg-light-primary\/85,
+html[data-tarateel-mode="black"] #tour-prayer-card .bg-light-primary\/90,
+html[data-tarateel-mode="black"] #tour-prayer-card .bg-light-primary\/85,
+html[data-tarateel-mode="paper"] section[aria-label="مواقيت الصلاة"] .bg-dark-primary\/90,
+html[data-tarateel-mode="paper"] section[aria-label="مواقيت الصلاة"] .bg-dark-primary\/85,
+html[data-tarateel-mode="paper"] #tour-prayer-card .bg-dark-primary\/90,
+html[data-tarateel-mode="paper"] #tour-prayer-card .bg-dark-primary\/85,
+html[data-tarateel-mode="white"] section[aria-label="مواقيت الصلاة"] .bg-dark-primary\/90,
+html[data-tarateel-mode="white"] section[aria-label="مواقيت الصلاة"] .bg-dark-primary\/85,
+html[data-tarateel-mode="white"] #tour-prayer-card .bg-dark-primary\/90,
+html[data-tarateel-mode="white"] #tour-prayer-card .bg-dark-primary\/85 {
+  background-color: rgba(78, 59, 43, 0.88) !important;
+}
+html[data-tarateel-mode="black"] section[aria-label="مواقيت الصلاة"] .text-light-on-primary,
+html[data-tarateel-mode="black"] section[aria-label="مواقيت الصلاة"] .text-light-on-primary-container,
+html[data-tarateel-mode="black"] section[aria-label="مواقيت الصلاة"] .bg-light-primary\/90 *,
+html[data-tarateel-mode="black"] section[aria-label="مواقيت الصلاة"] .bg-light-primary\/85 *,
+html[data-tarateel-mode="black"] #tour-prayer-card .text-light-on-primary,
+html[data-tarateel-mode="black"] #tour-prayer-card .text-light-on-primary-container,
+html[data-tarateel-mode="black"] #tour-prayer-card .bg-light-primary\/90 *,
+html[data-tarateel-mode="black"] #tour-prayer-card .bg-light-primary\/85 *,
+html[data-tarateel-mode="paper"] section[aria-label="مواقيت الصلاة"] .text-dark-on-primary,
+html[data-tarateel-mode="paper"] section[aria-label="مواقيت الصلاة"] .text-dark-on-primary-container,
+html[data-tarateel-mode="paper"] section[aria-label="مواقيت الصلاة"] .bg-dark-primary\/90 *,
+html[data-tarateel-mode="paper"] section[aria-label="مواقيت الصلاة"] .bg-dark-primary\/85 *,
+html[data-tarateel-mode="paper"] #tour-prayer-card .text-dark-on-primary,
+html[data-tarateel-mode="paper"] #tour-prayer-card .text-dark-on-primary-container,
+html[data-tarateel-mode="white"] section[aria-label="مواقيت الصلاة"] .text-dark-on-primary,
+html[data-tarateel-mode="white"] section[aria-label="مواقيت الصلاة"] .text-dark-on-primary-container,
+html[data-tarateel-mode="white"] section[aria-label="مواقيت الصلاة"] .bg-dark-primary\/90 *,
+html[data-tarateel-mode="white"] section[aria-label="مواقيت الصلاة"] .bg-dark-primary\/85 *,
+html[data-tarateel-mode="white"] #tour-prayer-card .text-dark-on-primary,
+html[data-tarateel-mode="white"] #tour-prayer-card .text-dark-on-primary-container {
+  color: #FFFFFF !important;
+}
+html[data-tarateel-mode="black"] section[aria-label="مواقيت الصلاة"] .bg-light-primary,
+html[data-tarateel-mode="black"] section[aria-label="مواقيت الصلاة"] .bg-light-primary * {
+  color: #281808 !important;
+}
+html[data-tarateel-mode="paper"] section[aria-label="مواقيت الصلاة"] .z-10 > div:first-child .text-dark-on-surface,
+html[data-tarateel-mode="paper"] section[aria-label="مواقيت الصلاة"] .z-10 > div:first-child .text-dark-on-surface-variant,
+html[data-tarateel-mode="paper"] #tour-prayer-card .z-10 .text-dark-on-surface,
+html[data-tarateel-mode="white"] section[aria-label="مواقيت الصلاة"] .z-10 > div:first-child .text-dark-on-surface,
+html[data-tarateel-mode="white"] section[aria-label="مواقيت الصلاة"] .z-10 > div:first-child .text-dark-on-surface-variant,
+html[data-tarateel-mode="white"] #tour-prayer-card .z-10 .text-dark-on-surface {
+  color: #FFFFFF !important;
+}
+html[data-tarateel-mode="paper"] section[aria-label="مواقيت الصلاة"] .bg-dark-surface-container-lowest\/90 *,
+html[data-tarateel-mode="paper"] section[aria-label="مواقيت الصلاة"] .bg-dark-surface-container-lowest\/85 *,
+html[data-tarateel-mode="paper"] section[aria-label="مواقيت الصلاة"] .bg-dark-surface-container-lowest\/85 .text-dark-on-surface,
+html[data-tarateel-mode="paper"] #tour-prayer-card .bg-dark-surface-container-lowest\/90,
+html[data-tarateel-mode="paper"] #tour-prayer-card .bg-dark-surface-container-lowest\/90 *,
+html[data-tarateel-mode="paper"] #tour-prayer-card .bg-dark-surface-container-lowest\/85,
+html[data-tarateel-mode="paper"] #tour-prayer-card .bg-dark-surface-container-lowest\/85 *,
+html[data-tarateel-mode="white"] section[aria-label="مواقيت الصلاة"] .bg-dark-surface-container-lowest\/90 *,
+html[data-tarateel-mode="white"] section[aria-label="مواقيت الصلاة"] .bg-dark-surface-container-lowest\/85 *,
+html[data-tarateel-mode="white"] section[aria-label="مواقيت الصلاة"] .bg-dark-surface-container-lowest\/85 .text-dark-on-surface,
+html[data-tarateel-mode="white"] #tour-prayer-card .bg-dark-surface-container-lowest\/90,
+html[data-tarateel-mode="white"] #tour-prayer-card .bg-dark-surface-container-lowest\/90 *,
+html[data-tarateel-mode="white"] #tour-prayer-card .bg-dark-surface-container-lowest\/85,
+html[data-tarateel-mode="white"] #tour-prayer-card .bg-dark-surface-container-lowest\/85 *,
+html[data-tarateel-mode="paper"] #tour-prayer-card #tour-prayer-pill,
+html[data-tarateel-mode="paper"] #tour-prayer-card #tour-prayer-timer,
+html[data-tarateel-mode="white"] #tour-prayer-card #tour-prayer-pill,
+html[data-tarateel-mode="white"] #tour-prayer-card #tour-prayer-timer {
+  color: #574330 !important;
+}
+
+html[data-tarateel-mode="paper"] #mushaf-page-text,
+html[data-tarateel-mode="paper"] #mushaf-page-text .ayah-item,
+html[data-tarateel-mode="paper"] #mushaf-page-text .font-quran,
+html[data-tarateel-mode="paper"] #mushaf-page-text span[aria-label^="الآية"],
+html[data-tarateel-mode="paper"] #mushaf-page-text span[aria-label^="الآية"] span,
+html[data-tarateel-mode="white"] #mushaf-page-text,
+html[data-tarateel-mode="white"] #mushaf-page-text .ayah-item,
+html[data-tarateel-mode="white"] #mushaf-page-text .font-quran,
+html[data-tarateel-mode="white"] #mushaf-page-text span[aria-label^="الآية"],
+html[data-tarateel-mode="white"] #mushaf-page-text span[aria-label^="الآية"] span {
+  color: #1E1D1B !important;
+}
+
+html[data-tarateel-mode="paper"] #lock-clock-time,
+html[data-tarateel-mode="white"] #lock-clock-time {
+  color: #FFFFFF !important;
+}
+html[data-tarateel-mode="paper"] #lock-clock-date,
+html[data-tarateel-mode="white"] #lock-clock-date {
+  color: #E2E8F0 !important;
+}
+html[data-tarateel-mode="paper"] #lock-sync-note,
+html[data-tarateel-mode="white"] #lock-sync-note {
+  color: #C2A68E !important;
+}
+
+/* screens: 12 */
+.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .page-flip-enter { animation: pageTurn 260ms ease-out; }
+    @keyframes pageTurn {
+      from { opacity: 0.35; transform: translateX(-10px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+/* screens: 19,69 */
+.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .tajweed-active { border-radius: 4px; padding: 0 2px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+    .tajweed-dim { opacity: 0.22; }
+    #mushaf-page-text.tajweed-focus-mode .ayah-item { color: rgba(30, 29, 27, 0.2); transition: color 200ms ease; }
+    #mushaf-page-text.tajweed-focus-mode .ayah-item svg,
+    #mushaf-page-text.tajweed-focus-mode .ayah-item .tabular-nums { opacity: 0.22; transition: opacity 200ms ease; }
+    #mushaf-page-text.tajweed-focus-mode .ayah-item .tj { opacity: 0.22; transition: opacity 200ms ease; }
+    #mushaf-page-text.tajweed-focus-mode .ayah-item .tj.tajweed-active { opacity: 1; }
+    .page-flip-enter { animation: pageTurn 260ms ease-out; }
+    @keyframes pageTurn {
+      from { opacity: 0.35; transform: translateX(-10px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+/* screens: 65,77 */
+.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .tour-float { animation: floatSoft 3.4s ease-in-out infinite; }
+

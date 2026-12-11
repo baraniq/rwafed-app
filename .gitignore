@@ -6,8 +6,6 @@ dist/
 *.tsbuildinfo
 
 # Heavy static data (bundled in APK, not needed by server)
-public/data/
-public/quran-pages/
 
 # Android build + generated assets (recreated by cap sync)
 android/.gradle/
@@ -40,3 +38,5 @@ npm-debug.log*
 .vscode/
 *.suo
 *.user
+# Firebase client config (kept local)
+android/app/google-services.json

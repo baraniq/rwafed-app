@@ -10,5 +10,9 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(AzanPlugin.class);
         registerPlugin(AutoUpdatePlugin.class);
         super.onCreate(savedInstanceState);
+        // الاشتراك في موضوع منشورات الإدارة ليصل الإشعار والتطبيق مغلق
+        try {
+            com.google.firebase.messaging.FirebaseMessaging.getInstance().subscribeToTopic("posts");
+        } catch (Throwable ignored) {}
     }
 }

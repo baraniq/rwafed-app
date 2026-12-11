@@ -1,0 +1,174 @@
+@font-face { font-family: 'NT Panorama Naskh'; src: url('/fonts/NTPanoramaNaskh.otf') format('opentype'); font-weight: 100 900; font-style: normal; font-display: swap; unicode-range: U+0000-002F, U+003A-10FFFF; }  /* الأرقام اللاتينية تُرسم بالخط الاحتياطي لأن الخط لا يرسمها */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* خط الأيقونات محليًا بدل رابط Google في الستيتش، ليعمل دون إنترنت */
+@font-face {
+  font-family: 'Material Symbols Outlined';
+  font-style: normal;
+  font-weight: 100 700;
+  font-display: block;
+  src: url('/fonts/MaterialSymbolsOutlined.woff2') format('woff2');
+}
+/* في طبقة components لتغلبها أصناف الأدوات (hidden، text-*) كما في الستيتش حيث تُحقن أنماط Tailwind بعد رابط الخط */
+@layer components {
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  letter-spacing: normal;
+  text-transform: none;
+  word-wrap: normal;
+  -webkit-font-feature-settings: 'liga';
+  font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+}
+}
+
+/* عناصر خاصة بالتطبيق (ليست في الستيتش): التنبيه المؤقت */
+.rw-toast { position: fixed; bottom: 84px; left: 50%; transform: translateX(-50%); z-index: 60; max-width: calc(100% - 32px); }
+
+/* المصحف بخط QPC V4 (سطور الصفحة) وألوان الأحكام من روافد ك */
+#mushaf-page-text .rw-ln{display:flex;justify-content:space-between;align-items:center;white-space:nowrap;direction:rtl;line-height:1.8}
+#mushaf-page-text .rw-ln.c{justify-content:center;gap:.2em}
+#mushaf-page-text .rw-bs{display:flex;justify-content:center;align-items:center;gap:.2em;line-height:1.8}
+#mushaf-page-text .rw-ln .ayah-item{display:inline-block}
+html[data-tarateel-mode] #mushaf-page-text .tj.rw[data-tajweed="lazim"],html:not([data-tarateel-mode]) #mushaf-page-text .tj.rw[data-tajweed="lazim"]{color:#9E1B1B!important}
+html[data-tarateel-mode="black"] #mushaf-page-text .tj.rw[data-tajweed="lazim"]{color:#E2605A!important}
+html[data-tarateel-mode] #mushaf-page-text .tj.rw[data-tajweed="jaiz"],html:not([data-tarateel-mode]) #mushaf-page-text .tj.rw[data-tajweed="jaiz"]{color:#F2852A!important}
+html[data-tarateel-mode="black"] #mushaf-page-text .tj.rw[data-tajweed="jaiz"]{color:#FF9F55!important}
+html[data-tarateel-mode] #mushaf-page-text .tj.rw[data-tajweed="wajib"],html:not([data-tarateel-mode]) #mushaf-page-text .tj.rw[data-tajweed="wajib"]{color:#FF3B30!important}
+html[data-tarateel-mode="black"] #mushaf-page-text .tj.rw[data-tajweed="wajib"]{color:#FF6B5E!important}
+html[data-tarateel-mode] #mushaf-page-text .tj.rw[data-tajweed="tabii"],html:not([data-tarateel-mode]) #mushaf-page-text .tj.rw[data-tajweed="tabii"]{color:#CFA021!important}
+html[data-tarateel-mode="black"] #mushaf-page-text .tj.rw[data-tajweed="tabii"]{color:#E8C04A!important}
+html[data-tarateel-mode] #mushaf-page-text .tj.rw[data-tajweed="ghunna"],html:not([data-tarateel-mode]) #mushaf-page-text .tj.rw[data-tajweed="ghunna"]{color:#1E9E52!important}
+html[data-tarateel-mode="black"] #mushaf-page-text .tj.rw[data-tajweed="ghunna"]{color:#3CC777!important}
+html[data-tarateel-mode] #mushaf-page-text .tj.rw[data-tajweed="idgham"],html:not([data-tarateel-mode]) #mushaf-page-text .tj.rw[data-tajweed="idgham"]{color:#9A9A9A!important}
+html[data-tarateel-mode="black"] #mushaf-page-text .tj.rw[data-tajweed="idgham"]{color:#8C8C8C!important}
+html[data-tarateel-mode] #mushaf-page-text .tj.rw[data-tajweed="tafkhim"],html:not([data-tarateel-mode]) #mushaf-page-text .tj.rw[data-tajweed="tafkhim"]{color:#1A3D8F!important}
+html[data-tarateel-mode="black"] #mushaf-page-text .tj.rw[data-tajweed="tafkhim"]{color:#8FA8FF!important}
+html[data-tarateel-mode] #mushaf-page-text .tj.rw[data-tajweed="qalqala"],html:not([data-tarateel-mode]) #mushaf-page-text .tj.rw[data-tajweed="qalqala"]{color:#27A6F2!important}
+html[data-tarateel-mode="black"] #mushaf-page-text .tj.rw[data-tajweed="qalqala"]{color:#5CC8FF!important}
+
+/* تنسيق نصوص التفسير بطريقة روافد ك (hadi .tf2): الآية (tq) وقول المعصوم (tm) وكلام المفسّر، والعناوين والهوامش */
+.tf2{white-space:normal;line-height:2.15;text-align:start}
+.tf2 p{margin:0 0 .95em}
+.tf2 .tq{color:#705A46;font-family:"Amiri Quran",serif;font-weight:700}
+.tf2 .tm{color:#9A6B12}
+html.dark .tf2 .tq,html[data-tarateel-mode="black"] .tf2 .tq{color:#C2A68E}
+html.dark .tf2 .tm,html[data-tarateel-mode="black"] .tf2 .tm{color:#E3B866}
+.tf2 .ts{@apply text-light-on-surface-variant;font-size:.9em}
+.tf2 .tsrc{@apply text-light-on-surface-variant;font-size:.82em}
+.tf2 sup.fn{@apply text-light-on-surface-variant;font-size:.62em;margin:0 1px;cursor:pointer;padding:0 2px}
+.tf2 .th{@apply text-light-primary border-light-secondary/30;margin:1.2em 0 .5em;padding:0 0 6px;font-size:1.02em;border-bottom-width:2px;display:flex;align-items:center;gap:8px}
+.tf2 .th::before{@apply bg-light-secondary;content:"";width:7px;height:7px;border-radius:50%}
+.tf2 .th2{@apply text-light-secondary;margin:1em 0 .4em;font-size:.95em}
+.tf2 .tli{position:relative;padding-inline-start:16px;margin:0 0 .6em}
+.tf2 .tli::before{@apply bg-light-secondary;content:"";position:absolute;inset-inline-start:2px;top:.85em;width:6px;height:6px;border-radius:50%}
+.tf2 .tnar{@apply border-light-secondary;margin:0 0 .8em;padding:10px 12px;border-radius:14px;background:rgba(165,126,34,.08);border-inline-start-width:3px}
+.tf2 .tref{@apply text-light-secondary bg-light-secondary/10;display:inline-block;margin:.2em 0 .6em;padding:3px 12px;border-radius:99px;font-size:.74em;font-weight:700}
+.tf2 .tsh{@apply text-light-primary;margin:0 0 .5em;padding:10px 14px;border-radius:16px;background:linear-gradient(135deg,rgba(78,59,43,.1),rgba(165,126,34,.12));font-weight:800;text-align:center}
+.tf2 .tv{margin:0 0 1em;padding:12px 14px;border-radius:16px;background:rgba(112,90,70,.08);border:1px solid rgba(112,90,70,.18);color:#705A46;font-family:"Amiri Quran",serif;text-align:center;line-height:2.2}
+html.dark .tf2 .tv,html[data-tarateel-mode="black"] .tf2 .tv{color:#C2A68E}
+.tf2 .tvn{display:inline-grid;place-items:center;min-width:1.7em;height:1.7em;border-radius:50%;border:1.5px solid currentColor;font-size:.7em}
+.tf2 .tnotes{@apply text-light-on-surface-variant border-light-outline-variant;margin-top:1.6em;padding-top:.8em;border-top-width:1.5px;font-size:.8em;line-height:1.95}
+.tf2 .tnotes>b{@apply text-light-primary;display:block;margin-bottom:.4em;font-size:.95em}
+.tf2 .tnotes p{margin:0 0 .35em;display:block;padding-inline-start:1.7em;text-indent:-1.7em}
+.tf2 .tnotes .tnn{@apply text-light-secondary;display:inline-block;min-width:1.7em;text-indent:0;font-weight:700}
+.tf2 .tnotes p.flash{@apply bg-light-secondary/15;border-radius:8px}
+.tleg{@apply text-light-on-surface-variant;display:flex;gap:12px;flex-wrap:wrap;margin:0 0 6px;font-size:11.5px}
+.tleg span{display:inline-flex;align-items:center;gap:5px}
+.tleg span::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor;opacity:.55}
+.tleg .tq::before{background:#705A46;opacity:1}
+.tleg .tm::before{background:#9A6B12;opacity:1}
+/* نهج البلاغة: كلام الشريف الرضي (غير المشكول) بخط أصغر وأخفّ، وأرقام الشرح تفتح المعنى (طريقة روافد ك) */
+#reader-body .pl{@apply text-light-on-surface-variant;font-size:.85em}
+#reader-body p{margin:0 0 .8em}
+#reader-body sup[data-g]{@apply text-light-secondary;cursor:pointer;padding:0 2px;font-size:.7em}
+#reader-body .gl{@apply border-light-secondary bg-light-surface-container-low text-light-on-surface;display:block;margin:4px 0 10px;padding:8px 12px;border-right-width:3px;border-radius:10px;font-size:14px;line-height:1.9;text-align:right}
+
+/* وضع الأداء السريع: بلا تمويه خلفي */
+html.rw-perf *, html.rw-perf *::before, html.rw-perf *::after { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+/* صورة بطاقة الصلاة المخصصة من الإعدادات */
+section[aria-label="مواقيت الصلاة"] { background-image: var(--rw-pc-bg, none); background-size: cover; background-position: center; }
+
+/* تخطيط اللوحي: عرض أوسع للمحتوى بدل عمود الهاتف */
+html.rw-tablet .max-w-md { max-width: 48rem !important; }
+
+/* لون المظهر والزجاج من شاشة «لون المظهر» */
+html.rw-themed .bg-dark-primary, html.rw-themed .bg-light-primary { background-color: var(--rw-accent) !important; }
+html.rw-themed [class*="surface"][class*="/75"]:not([class*="hover:"]):not(.rw-hl):not(.rw-said):not(.rw-cur) { background-color: var(--rw-glass) !important; }
+html.rw-glass-off [class*="backdrop-blur"] { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+
+/* تحديد الآية: مستطيل أخضر باهت خلف الكلمات */
+.rw-hl, .rw-said, .rw-cur { background-color: rgba(112,90,70,.22) !important; border-radius: 6px; box-shadow: none !important; }
+html.dark .rw-hl, html.dark .rw-said, html.dark .rw-cur, html[data-tarateel-mode="black"] .rw-hl, html[data-tarateel-mode="black"] .rw-said, html[data-tarateel-mode="black"] .rw-cur { background-color: rgba(194,166,142,.24) !important; }
+
+/* زر العين في التسميع: توهج أخضر خافت عند اللمس */
+.rw-eye-glow { background-color: rgba(112,90,70,.22) !important; box-shadow: 0 0 12px rgba(194,166,142,.45); }
+
+/* التسميع: الكلمات المخفية تظهر عند التلاوة أو الإظهار، وتكون مخفية افتراضياً */
+.sim-word[data-state="pending"] { opacity: 0; }
+.sim-word.rw-shown { opacity: 1 !important; }
+.sim-word.rw-hidden { opacity: 0 !important; }
+
+/* شريط التسميع السفلي: يتبع الوضع (ورقي أبيض / داكن / أسود) */
+.rw-tasmi-dock { background-color: #E8E2D6 !important; }
+html.dark .rw-tasmi-dock { background-color: #161616 !important; }
+html[data-tarateel-mode="black"] .rw-tasmi-dock { background-color: #161616 !important; }
+
+/* إطار المصحف المزخرف للصفحتين ١ و٢ (من ستيتش): يُخفى شعار السورة المدمج لأنه مرسوم على الإطار */
+.rw-frame .rw-hd { display: none; }
+.rw-frame #mushaf-page-text { width: 100%; }
+
+/* مايك التسميع وأزراره بتصميم ستيتش الجديد */
+.rw-mic { background: radial-gradient(circle at 35% 30%, #705A46 0%, #4E3B2B 58%, #36271B 100%) !important; border: 1px solid rgba(164,139,115,.6); box-shadow: 0 0 24px rgba(87,67,48,.75), 0 0 10px rgba(194,166,142,.5); }
+.rw-mic svg, .rw-mic .material-symbols-outlined { filter: drop-shadow(0 1px 4px rgba(255,255,255,.45)); }
+.rw-tasmi-dock #sim-eye-btn, .rw-tasmi-dock #sim-errors-btn { background-color: #F6F0E4 !important; border-color: rgba(139,115,93,.25) !important; }
+html[data-tarateel-mode="black"] .rw-tasmi-dock #sim-eye-btn, html[data-tarateel-mode="black"] .rw-tasmi-dock #sim-errors-btn { background-color: #2A2A2C !important; border-color: rgba(255,255,255,.1) !important; color: #fff !important; }
+.rw-tasmi-dock #sim-show-word, .rw-tasmi-dock #sim-show-all { background-color: #E8E2D6; border: 1px solid rgba(139,115,93,.4); }
+html[data-tarateel-mode="black"] .rw-tasmi-dock #sim-show-word, html[data-tarateel-mode="black"] .rw-tasmi-dock #sim-show-all { background-color: #343437; border-color: rgba(255,255,255,.1); color: #fff !important; }
+
+/* قائمة الآية الجديدة: نخفي شبكة الخيارات القديمة (تبقى للضغط البرمجي وزر «المزيد») */
+#ayah-action-sheet.rw-pop > div:first-child, #ayah-action-sheet.rw-pop > .grid { display: none !important; }
+#ayah-action-sheet.rw-pop { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; }
+#ayah-action-sheet.rw-pop:not(:has(#ayah-detail-drawer:not(.hidden))):not(:has(#ayah-action-status:not(.hidden))) { display: none !important; }
+
+/* خلفيات الشاشات مسطّحة بلون المصحف الجديد (بدل تدرّج الأخضر القديم) */
+.bg-gradient-to-b.from-dark-surface-container-lowest.via-dark-background { background-image: none !important; background-color: #F6F0E4 !important; }
+html[data-tarateel-mode="black"] .bg-gradient-to-b.from-dark-surface-container-lowest.via-dark-background { background-color: #0F0E0D !important; }
+/* البطاقات الذهبية القديمة (secondary-container) → بني ستيتش */
+html .bg-dark-secondary-container, html .bg-light-secondary-container { background-color: #705A46 !important; color: #F6F0E4 !important; }
+html[data-tarateel-mode="black"] .bg-dark-secondary-container, html[data-tarateel-mode="black"] .bg-light-secondary-container { background-color: #3A3027 !important; color: #F2EFE9 !important; }
+html .text-dark-on-secondary-container, html .text-light-on-secondary-container { color: inherit !important; }
+
+section[aria-label="مواقيت الصلاة"] { background: linear-gradient(160deg,#705A46 0%,#4E3B2B 55%,#2A1D12 100%) !important; color: #F2EFE9; }
+html:not([data-tarateel-mode="black"]) section[aria-label="مواقيت الصلاة"] .font-mono.text-dark-on-surface { color: #1D1C14 !important; }
+
+/* إطار أسماء السور (ستيتش): صورتان للوضعين الدافئ والأسود */
+.rw-ban-d { display: none; }
+html[data-tarateel-mode="black"] .rw-ban-l { display: none; }
+html[data-tarateel-mode="black"] .rw-ban-d { display: block; }
+.rw-ban-t { color: #3B2A1A !important; padding-inline: 20%; }
+html[data-tarateel-mode="black"] .rw-ban-t { color: #F2EFE9 !important; }
+
+/* خط النسخ المرفق: مسافة الكلمات فيه ضيقة فنوسّعها قليلًا */
+body, button, input, textarea, select { word-spacing: .18em; }
+.font-quran, .rw-ln, .rw-ln * { word-spacing: normal; }
+
+/* شريط التسميع (ستيتش): إخفاء الآيات وإظهار الأخطاء */
+#mushaf-page-text.rw-tasmee-hide .ayah-item[data-t]:not(.rw-said):not(.rw-rev):not(.rw-err) { opacity: 0; transition: opacity .2s; }
+#mushaf-page-text.rw-tasmee-hide .rw-ln { background-image: linear-gradient(to bottom, transparent calc(100% - 5px), rgba(194,166,142,.5) calc(100% - 5px), rgba(194,166,142,.5) calc(100% - 3.5px), transparent calc(100% - 3.5px)); }
+#mushaf-page-text .ayah-item.rw-err { text-decoration: none; }
+#mushaf-page-text.rw-tasmee-err .ayah-item.rw-err { text-decoration: underline wavy #D9534F; text-underline-offset: 6px; opacity: 1 !important; filter: none !important; }
+
+/* تسميع: الكلمة الجارية في «استمع» + منع تحديد النص أثناء الضغط المطول */
+#mushaf-page-text .ayah-item.rw-wact { box-shadow: 0 0 0 2px rgba(194,166,142,.6); border-radius: 6px; }
+#mushaf-page-text .ayah-item { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+html.rw-hud-on #rw-dock { display: none !important; }
+
+
+/* اسم السورة في منتصف القالب (خط أميري قرآن يهبط بالحبر قليلًا) */
+.rw-ban-t { transform: translateY(-0.17em); }
